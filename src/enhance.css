@@ -1,0 +1,184 @@
+/* Import this AFTER App.css */
+
+.portfolio { overflow: clip; text-align: left; }
+section[id] { scroll-margin-top: 75px; }
+h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.01em; }
+
+/* Sticky glass navbar, full width */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #ffffffd9;
+  backdrop-filter: blur(12px);
+}
+.navbar,
+.footer { padding-inline: max(6%, calc((100% - 1200px) / 2)); }
+
+/* Content stays centred while backgrounds reach both edges */
+.hero-section,
+.about-section,
+.skills-section,
+.projects-section,
+.experience-section,
+.contact-section { padding-inline: max(7%, calc((100% - 1150px) / 2)); }
+
+.nav-links a { padding-block: 4px; border-bottom: 2px solid transparent; }
+.nav-links a:hover { border-bottom-color: #8754bd; }
+
+/* Hero */
+.hero-section {
+  min-height: calc(100vh - 75px);
+  background:
+    radial-gradient(circle at 82% 40%, #d9c2ff 0, transparent 38%),
+    radial-gradient(circle at 8% 90%, #ffdff0 0, transparent 32%),
+    #f8f4ff;
+}
+.hero-content { max-width: 600px; }
+.hero-content h1 { font-size: clamp(34px, 4.5vw, 60px); }
+.hero-content h2 { margin-top: 6px; }
+
+.hero-image { width: 380px; height: 380px; }
+.profile-photo {
+  width: 340px;
+  height: 340px;
+  box-shadow: 0 0 0 14px #c9a9ef55, 0 25px 55px #8b62b555;
+}
+.floating-icon { animation: float 4s ease-in-out infinite; }
+.laptop-icon { animation-delay: -2s; }
+@keyframes float { 50% { transform: translateY(-10px); } }
+
+.primary-btn { box-shadow: 0 10px 22px #8052b555; }
+
+/* Skills and projects */
+.section-subtitle { margin-bottom: 35px; }
+.projects-section .section-subtitle,
+.experience-section .section-subtitle,
+.contact-section .section-subtitle { text-align: center; color: #756982; }
+.skill-card:hover { background: #8052b5; box-shadow: 0 12px 25px #8052b544; }
+.skill-card:hover span,
+.skill-card:hover h3 { color: #fff; }
+.project-image span { transition: transform 0.3s; }
+.project-card:hover .project-image span { transform: scale(1.18); }
+
+.footer { background: linear-gradient(100deg, #5b3590, #8052b5); }
+
+a:focus-visible { outline: 3px solid #8754bd; outline-offset: 3px; }
+
+@media (max-width: 850px) {
+  .navbar { position: static; }
+  section[id] { scroll-margin-top: 0; }
+  .hero-section { min-height: auto; }
+  .hero-image { width: 270px; height: 270px; }
+  .profile-photo { width: 240px; height: 240px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .floating-icon { animation: none; }
+}
+
+/* ===== Graphics and motion ===== */
+
+/* Hero: drifting blobs */
+.hero-section { position: relative; isolation: isolate; overflow: hidden; }
+.hero-section::before,
+.hero-section::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 260px;
+  height: 260px;
+  border-radius: 42% 58% 63% 37% / 45% 42% 58% 55%;
+  background: linear-gradient(135deg, #c9a9ef88, #ffc8e688);
+  animation: blob 12s ease-in-out infinite alternate;
+}
+.hero-section::before { top: -70px; left: -60px; }
+.hero-section::after { bottom: -90px; right: 38%; animation-delay: -6s; }
+@keyframes blob {
+  to { transform: translate(40px, 30px) rotate(120deg) scale(1.15); }
+}
+
+/* Orbit rings around the photo */
+.hero-image::before,
+.hero-image::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 2px dashed #9567ca88;
+  animation: spin 25s linear infinite;
+}
+.hero-image::after {
+  inset: -38px;
+  border: 1px solid #9567ca44;
+  background: radial-gradient(circle, #8052b5 7px, transparent 8px) top center / 18px 18px no-repeat;
+  animation-duration: 9s;
+}
+.profile-photo { position: relative; z-index: 1; }
+.floating-icon { z-index: 2; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Moving gradient name */
+.hero-content h1 span {
+  background: linear-gradient(90deg, #8052b5, #d65db1, #6a5ae0, #8052b5);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 6s linear infinite;
+}
+@keyframes shine { to { background-position: -300% 0; } }
+
+/* Hero text entrance */
+.hero-content > * { animation: rise 0.7s ease-out backwards; }
+.hero-content > :nth-child(2) { animation-delay: 0.1s; }
+.hero-content > :nth-child(3) { animation-delay: 0.2s; }
+.hero-content > :nth-child(4) { animation-delay: 0.3s; }
+.hero-content > :nth-child(5) { animation-delay: 0.4s; }
+.hero-content > :nth-child(6) { animation-delay: 0.5s; }
+@keyframes rise { from { opacity: 0; translate: 0 25px; } }
+
+/* Dot pattern backgrounds */
+.skills-section,
+.experience-section {
+  background: radial-gradient(#9567ca33 1.5px, transparent 1.5px) 0 0 / 24px 24px, #f8f4ff;
+}
+
+/* Graphics on the cards */
+.about-image-box,
+.project-image { position: relative; overflow: hidden; }
+.about-image-box { min-height: 320px; }
+.about-image-box::before,
+.about-image-box::after,
+.project-image::before,
+.project-image::after {
+  content: '';
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: #ffffff55;
+  animation: blob 8s ease-in-out infinite alternate;
+}
+.about-image-box::before, .project-image::before { top: -40px; left: -30px; }
+.about-image-box::after, .project-image::after { bottom: -50px; right: -20px; animation-delay: -4s; }
+
+/* Reveal on scroll (Chrome and Edge) */
+@supports (animation-timeline: view()) {
+  section h2, .about-image, .about-content, .skill-card,
+  .project-card, .experience-card, .contact-card {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+}
+
+/* No rings around the profile photo */
+.hero-image::before,
+.hero-image::after { display: none; }
+.profile-photo { box-shadow: 0 15px 40px #8b62b544; }
